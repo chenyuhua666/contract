@@ -53,6 +53,7 @@ public class OpenAiEmbeddingService implements EmbeddingService {
 
             try (Response response = httpClient.newCall(request).execute()) {
                 if (!response.isSuccessful()) {
+                    System.out.println("当前使用的 Key 是: " + apiKey);
                     throw new RuntimeException("Embedding API调用失败: " + response.code());
                 }
                 JsonNode root = objectMapper.readTree(response.body().string());

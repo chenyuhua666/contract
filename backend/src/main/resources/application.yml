@@ -32,9 +32,9 @@ jwt:
   secret: contract-risk-agent-secret-key-2024-must-be-at-least-256-bits
   expiration: 86400000  # 24小时，毫秒
 
-# AI模式: mock | openai | qwen
+# AI模式: mock | openai | qwen | minimax
 ai:
-  mode: mock
+  mode: qwen
   openai:
     api-key: ${OPENAI_API_KEY:}
     base-url: https://api.openai.com/v1
@@ -45,6 +45,11 @@ ai:
     base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
     chat-model: qwen-plus
     embedding-model: text-embedding-v3
+  minimax:
+    api-key: ${MINIMAX_API_KEY:}
+    base-url: https://api.minimax.chat/v1
+    chat-model: MiniMax-Text-01
+    embedding-model: emb-o1
 
 # RAG配置
 rag:

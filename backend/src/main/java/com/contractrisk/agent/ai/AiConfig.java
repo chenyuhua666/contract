@@ -50,6 +50,18 @@ public class AiConfig {
     @Value("${ai.qwen.embedding-model:text-embedding-v3}")
     private String qwenEmbeddingModel;
 
+    @Value("${ai.minimax.api-key:}")
+    private String minimaxApiKey;
+
+    @Value("${ai.minimax.base-url:https://api.minimax.chat/v1}")
+    private String minimaxBaseUrl;
+
+    @Value("${ai.minimax.chat-model:MiniMax-Text-01}")
+    private String minimaxChatModel;
+
+    @Value("${ai.minimax.embedding-model:embo-01}")
+    private String minimaxEmbeddingModel;
+
     @Bean
     public OkHttpClient okHttpClient() {
         return new OkHttpClient.Builder()
@@ -72,6 +84,10 @@ public class AiConfig {
                 // 通义千问兼容OpenAI接口
                 yield new OpenAiLlmClient(httpClient, objectMapper, qwenApiKey, qwenBaseUrl, qwenChatModel);
             }
+            case "minimax" -> {
+                log.info("使用 MiniMax LLM, model={}", minimaxChatModel);
+                yield new OpenAiLlmClient(httpClient, objectMapper, minimaxApiKey, minimaxBaseUrl, minimaxChatModel);
+            }
             default -> {
                 log.info("使用 Mock LLM（开发模式）");
                 yield new MockLlmClient(objectMapper);
@@ -89,6 +105,10 @@ public class AiConfig {
             case "qwen" -> {
                 log.info("使用 通义千问 Embedding, model={}", qwenEmbeddingModel);
                 yield new OpenAiEmbeddingService(httpClient, objectMapper, qwenApiKey, qwenBaseUrl, qwenEmbeddingModel);
+            }
+            case "minimax" -> {
+                log.info("使用 MiniMax Embedding, model={}", minimaxEmbeddingModel);
+                yield new OpenAiEmbeddingService(httpClient, objectMapper, minimaxApiKey, minimaxBaseUrl, minimaxEmbeddingModel);
             }
             default -> {
                 log.info("使用 Mock Embedding（开发模式）");
