@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"E:/codelocation/IDEA/contract-risk-agent/backend/src/main/java/com/contractrisk/agent\")",
+      "Bash(mkdir -p \"E:/codelocation/IDEA/contract-risk-agent/backend/src/main/java/com/contractrisk/agent/common/result\")",
+      "Bash(mkdir -p \"E:/codelocation/IDEA/contract-risk-agent/backend/src/main/java/com/contractrisk/agent/common/exception\")",
+      "Bash(mkdir -p \"E:/codelocation/IDEA/contract-risk-agent/backend/src/main/java/com/contractrisk/agent/common/config\")",
+      "Bash(mkdir -p \"E:/codelocation/IDEA/contract-risk-agent/backend/src/main/java/com/contractrisk/agent/common/util\")",
+      "Bash(python3:*)",
+      "Bash(python:*)",
+      "Bash(mvn dependency:tree)",
+      "Bash(mvn compile:*)",
+      "Bash(mvn clean:*)",
+      "Bash(curl -s http://localhost:8080/actuator/health)",
+      "Bash(curl -s -X POST http://localhost:8080/api/auth/register -H \"Content-Type: application/json\" -d '{\"\"\"\"username\"\"\"\":\"\"\"\"testuser\"\"\"\",\"\"\"\"password\"\"\"\":\"\"\"\"test123\"\"\"\"}')",
+      "Bash(curl -s http://localhost:8080/api/auth/login -X POST -H \"Content-Type: application/json\" -d '{\"\"username\"\":\"\"test\"\",\"\"password\"\":\"\"test\"\"}')",
+      "Bash(curl:*)",
+      "Bash(netstat -ano)",
+      "Bash(mysql -u root -p123456 -e \"SELECT 1\")"
+    ]
+  }
+}
