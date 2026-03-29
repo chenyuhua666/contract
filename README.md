@@ -38,6 +38,7 @@
 
 - Vue 3
 - Element Plus
+- 具体前端页面在主页contractvue项目中，对于本地运行要修改部分路由配置
 
 ### AI能力
 
